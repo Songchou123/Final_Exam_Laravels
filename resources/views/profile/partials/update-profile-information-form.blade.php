@@ -19,7 +19,7 @@
 
         @if ($user->image)
             <div>
-                <img src="{{ Storage::url($user->image) }}" alt="{{ $user->name }}"
+                <img src="{{ $user->imageUrl() }}" alt="{{ $user->name }}"
                 class="rounled-full h-40 w-40">
             </div>
         @endif
