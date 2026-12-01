@@ -8,10 +8,11 @@
                 <!-- User Avatar -->
                 <div class="flex items-center gap-4">
                     <x-user-avatar :user="$post->user"></x-user-avatar>
-                    
+
                     <div>
                         <div class="flex gap-2">
-                            <a href="{{ route('profile.show', $post->user) }}" class="text-lg font-semibold hover:underline">
+                            <a href="{{ route('profile.show', $post->user) }}"
+                                class="text-lg font-semibold hover:underline">
                                 {{ $post->user->name }}
                             </a>
                             &middot;
@@ -24,7 +25,23 @@
                         </div>
                     </div>
                 </div>
-                
+
+                <!-- Edit and Delete -->
+                @if ($post->user_id === Auth::id() || Auth::user()?->role === 'admin')
+                    <div class="py-4 mt-8 border-t border-b border-gray-200">
+                        <x-primary-button>
+                            Edit Post
+                        </x-primary-button>
+                        <form method="post" action="{{ route('post.destroy', $post) }}" class="inline-block">
+                            @csrf
+                            @method('delete')
+                            <x-danger-button>
+                                Delete Post
+                            </x-danger-button>
+                        </form>
+                    </div>
+                @endif
+
                 <!-- Content section -->
                 <div class="mt-8">
                     <img class="w-full" src="{{ $post->imageUrl() }}" alt="{{ $post->title }}">
@@ -32,13 +49,15 @@
                         {{ $post->content }}
                     </div>
                 </div>
-                
+
                 <div class="mt-6">
                     <span class="px-3 py-2 bg-gray-200 rounded-lg">
                         {{ $post->category->name }}
                     </span>
                 </div>
+
+                <!-- Comments Section -->
+                <x-comment-section :post="$post"></x-comment-section>
             </div>
         </div>
-    </div>
 </x-app-layout>

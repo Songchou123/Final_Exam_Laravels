@@ -39,6 +39,11 @@
                 </a>
             @endif
 
+            <a href="{{ route('register') }}"
+                class="inline-flex items-center px-4 py-2 bg-green-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-green-700 ml-2">
+                Register
+            </a>
+
             <x-primary-button class="ms-3">
                 {{ __('Log in') }}
             </x-primary-button>

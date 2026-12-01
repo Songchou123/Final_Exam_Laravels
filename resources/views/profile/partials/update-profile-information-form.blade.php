@@ -17,10 +17,15 @@
         @csrf
         @method('patch')
 
-        @if ($user->image)
+        @if ($user->imageUrl())
             <div>
                 <img src="{{ $user->imageUrl() }}" alt="{{ $user->name }}"
-                class="rounled-full h-40 w-40">
+                class="rounled-full h-40 w-40 rounded-full">
+            </div>
+        @else
+            <div>
+                <img src="https://imgs.search.brave.com/vx939RhIIAs-JfaBGjZ8TNXpcV9rKfxDFCZxIyU_IKA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNjAv/NjA1LzQxOC9zbWFs/bC9kZWZhdWx0LWF2/YXRhci1wcm9maWxl/LWljb24tc29jaWFs/LW1lZGlhLXVzZXIt/ZnJlZS12ZWN0b3Iu/anBn" alt="avatar"
+                class="rounled-full h-40 w-40 rounded-full">
             </div>
         @endif
 

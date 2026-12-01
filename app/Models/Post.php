@@ -26,7 +26,11 @@ class Post extends Model
 
     public function category(){
         return $this->belongsTo(Category::class);
-    }   
+    }  
+    
+    public function comments(){
+        return $this->hasMany(Comment::class);
+    }
 
     public function imageUrl() {
         if($this-> image){

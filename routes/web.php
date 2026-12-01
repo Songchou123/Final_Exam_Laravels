@@ -5,6 +5,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CommentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -17,14 +18,26 @@ Route::middleware(['auth', 'verified'])->group(function (){
     Route::get('/', [PostController::class, 'index'])
         ->name('dashboard');
 
+    Route::get('/myPost', [PostController::class, 'myPost'])
+        ->name('post.myPost');
+
+    Route::get('/category/{category}', [PostController::class, 'category'])
+        ->name('post.byCategory');
+
     Route::get('/post/create', [PostController::class, 'create'])
         ->name('post.create');
 
     Route::post('/post/create', [PostController::class, 'store'])
         ->name('post.store');
 
+    Route::delete('/post/{post}', [PostController::class, 'destroy'])
+        ->name('post.destroy');
+
     Route::get('/@{username}/{post:slug}', [PostController::class, 'show'])
         ->name('post.show');
+
+    Route::post('/posts/{post}/comments', [CommentController::class, 'store'])
+        ->name('comments.store');
 });
 
 Route::middleware('auth')->group(function () {

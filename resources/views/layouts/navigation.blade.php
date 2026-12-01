@@ -12,13 +12,15 @@
             </div>
 
             <div class="flex">
-                <a href="{{ route('post.store') }}" class="flex items-center">
-                    <x-primary-button>
-                        Create Post
-                    </x-primary-button>
-                </a>
-
                 @auth
+                    @if (in_array(Auth::user()->role, ['admin', 'author']))
+                        <a href="{{ route('post.store') }}" class="flex items-center">
+                            <x-primary-button>
+                                Create Post
+                            </x-primary-button>
+                        </a>
+                    @endif
+                    
                     <!-- Settings Dropdown -->
                     <div class="hidden sm:flex sm:items-center sm:ms-6">
                         <x-dropdown align="right" width="48">
@@ -37,6 +39,10 @@
                             <x-slot name="content">
                                 <x-dropdown-link :href="route('profile.edit')">
                                     {{ __('Profile') }}
+                                </x-dropdown-link>
+
+                                <x-dropdown-link :href="route('post.myPost')">
+                                    {{ __('My Post') }}
                                 </x-dropdown-link>
 
                                 <!-- Authentication -->

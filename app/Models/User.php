@@ -35,6 +35,24 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Post::class);
     }
 
+    public function comments(){
+        return $this->hasMany(Comment::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isAuthor(): bool
+    {
+        return $this->role === 'author';
+    }
+
+    public function isReader(): bool
+    {
+        return $this->role === 'reader';
+    }
     public function imageUrl() {
         if($this-> image){
             return Storage::url($this->image);

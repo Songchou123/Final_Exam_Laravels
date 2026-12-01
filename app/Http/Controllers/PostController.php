@@ -73,6 +73,8 @@ class PostController extends Controller
      */
     public function show(string $username, Post $post)
     {
+        $post->load(['user', 'category', 'comments.user']);
+        
         return view('post.show', [
             'post' => $post
         ]);
@@ -83,7 +85,12 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-        //
+        if($post->user_id !== Auth::id()){
+            abort(403);
+        }
+        return view('post.edit', [
+            'post' => $post
+        ]);
     }
 
     /**
@@ -91,7 +98,9 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
-        //
+        if($post->user_id !== Auth::id()){
+            abort(403);
+        }
     }
 
     /**
@@ -99,6 +108,31 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
-        //
+        if($post->user_id !== Auth::id()){
+            abort(403);
+        }
+        $post->delete();
+
+        return redirect()->route('dashboard');
     }
+
+    public function category(Category $category) {
+        $posts = $category->posts()->latest()->simplePaginate(5);
+
+        return view('post.index', [
+            'posts' => $posts
+        ]);
+    }
+
+    public function myPost(){
+        $posts = Post::with(['user', 'category', 'comments.user'])
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->simplePaginate(5);
+
+        return view('post.myPost', [
+            'posts' => $posts
+        ]);
+    }
+    
 }

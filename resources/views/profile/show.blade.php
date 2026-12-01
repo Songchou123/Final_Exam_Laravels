@@ -22,7 +22,6 @@
                     <div class="w-[150px] md:w-[200] lg:w-[250px]  border-l px-8">
                         <x-user-avatar :user="$user"></x-user-avatar>
                         <h3>{{ $user->name }}</h3>
-                        <p class="text-gray-500"> 10k followers</p>
                         <p>
                             {{ $user->bio }}
                         </p>
