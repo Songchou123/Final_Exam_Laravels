@@ -79,9 +79,10 @@ Open: http://127.0.0.1:8000
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | songchou@gmail.com | p12345678 |
-| Author | author@example.com | Your password |
-| Reader | reader@example.com | Your password |
+| Admin | songchou@gmail.com | A12345678 |
+| Author | author@email.com | Author1234 |
+| Author | author02@email.com | Author123456 |
+| reader | you can create by yourself
 
 *Replace these with your actual seeded demo accounts.*
 
