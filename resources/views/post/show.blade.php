@@ -29,7 +29,7 @@
                 <!-- Edit and Delete -->
                 @if ($post->user_id === Auth::id() || Auth::user()?->role === 'admin')
                     <div class="py-4 mt-8 border-t border-b border-gray-200">
-                        <x-primary-button>
+                        <x-primary-button href="{{ route('post.edit', $post->slug) }}">
                             Edit Post
                         </x-primary-button>
                         <form method="post" action="{{ route('post.destroy', $post) }}" class="inline-block">

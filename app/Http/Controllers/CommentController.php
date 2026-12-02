@@ -13,11 +13,21 @@ class CommentController extends Controller
             'content' => ['required','string', 'max:2000'],
         ]);
 
-        $post->comments()->create([
+        $comment = $post->comments()->create([
             'user_id' => auth()->id(),
             'content' => $validated['content'],
         ]);
 
-        return back()->with('success', 'Comment added successfully!');
+        $comment->load('user');
+
+        return response()->json([
+            'message' => 'Comment added successfully!',
+            'comment' => [
+                'id' => $comment->id,
+                'content' => $comment->content,
+                'user' => $comment->user->name,
+                'created_at' => $comment->created_at->diffForHumans(),
+            ],
+        ], 201);
     }
 }

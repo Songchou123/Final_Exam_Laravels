@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class PostController extends Controller
@@ -74,7 +75,7 @@ class PostController extends Controller
     public function show(string $username, Post $post)
     {
         $post->load(['user', 'category', 'comments.user']);
-        
+
         return view('post.show', [
             'post' => $post
         ]);
@@ -85,22 +86,39 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-        if($post->user_id !== Auth::id()){
+        if ($post->user_id !== Auth::id() && Auth::user()->role !== 'admin') {
             abort(403);
         }
+        $categories = Category::get();
         return view('post.edit', [
-            'post' => $post
+            'post' => $post,
+            'categories' => $categories
         ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Post $post)
+    public function update(PostCreateRequest $request, Post $post)
     {
-        if($post->user_id !== Auth::id()){
+        if ($post->user_id !== Auth::id() && Auth::user()->role !== 'admin') {
             abort(403);
         }
+        $data = $request->validated();
+
+        if ($request->hasFile('image')) {
+
+            $oldImage = $post->imageUrl();
+
+            $data['image'] = $request->file('image')->store('posts', 'public');
+
+            if($oldImage){
+                Storage::disk('public')->delete($oldImage);
+            }
+        }
+        $post->update($data);
+
+        return redirect()->route('dashboard');
     }
 
     /**
@@ -108,7 +126,7 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
-        if($post->user_id !== Auth::id()){
+        if ($post->user_id !== Auth::id()) {
             abort(403);
         }
         $post->delete();
@@ -116,7 +134,8 @@ class PostController extends Controller
         return redirect()->route('dashboard');
     }
 
-    public function category(Category $category) {
+    public function category(Category $category)
+    {
         $posts = $category->posts()->latest()->simplePaginate(5);
 
         return view('post.index', [
@@ -124,7 +143,8 @@ class PostController extends Controller
         ]);
     }
 
-    public function myPost(){
+    public function myPost()
+    {
         $posts = Post::with(['user', 'category', 'comments.user'])
             ->where('user_id', auth()->id())
             ->latest()
@@ -134,5 +154,5 @@ class PostController extends Controller
             'posts' => $posts
         ]);
     }
-    
+
 }

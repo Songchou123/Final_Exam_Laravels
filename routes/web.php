@@ -26,9 +26,15 @@ Route::middleware(['auth', 'verified'])->group(function (){
 
     Route::get('/post/create', [PostController::class, 'create'])
         ->name('post.create');
-
+ 
     Route::post('/post/create', [PostController::class, 'store'])
         ->name('post.store');
+
+    Route::get('/post/{post:slug}/edit', [PostController::class, 'edit'])
+        ->name('post.edit');
+
+    Route::put('/post/{post:slug}', [PostController::class, 'update'])
+        ->name('post.update');
 
     Route::delete('/post/{post}', [PostController::class, 'destroy'])
         ->name('post.destroy');
