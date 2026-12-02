@@ -11,12 +11,8 @@
         <form action="{{ route('comments.store', $post) }}" method="POST">
             @csrf
 
-            <textarea
-                name="content"
-                rows="4"
-                placeholder="Write your comment..."
-                class="w-full border-gray-300 rounded-lg shadow-sm"
-            >{{ old('content') }}</textarea>
+            <textarea name="content" rows="4" placeholder="Write your comment..."
+                class="w-full border-gray-300 rounded-lg shadow-sm">{{ old('content') }}</textarea>
 
             @error('content')
                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -58,6 +54,25 @@
                     {{ $comment->content }}
                 </p>
 
+                @auth
+                    @if (
+                            auth()->user()->role === 'admin' ||
+                            (
+                                auth()->user()->role === 'author' &&
+                                $post->user_id === auth()->id()
+                            )
+                        )
+                        <form action="{{ route('comments.destroy', $comment) }}" method="POST" class="mt-3">
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit" 
+                                class="text-red-600 hover:text-red-800 text-sm font-medium">
+                                Delete
+                            </button>
+                        </form>
+                    @endif
+                @endauth
             </div>
         @empty
             <p class="text-gray-500">
@@ -65,5 +80,4 @@
             </p>
         @endforelse
     </div>
-
 </div>

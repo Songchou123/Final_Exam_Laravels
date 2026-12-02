@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use Illuminate\Http\Request;
+use App\Models\Comment;
 
 class CommentController extends Controller
 {
@@ -20,14 +21,28 @@ class CommentController extends Controller
 
         $comment->load('user');
 
-        return response()->json([
-            'message' => 'Comment added successfully!',
-            'comment' => [
-                'id' => $comment->id,
-                'content' => $comment->content,
-                'user' => $comment->user->name,
-                'created_at' => $comment->created_at->diffForHumans(),
-            ],
-        ], 201);
+        return back()->with('success', 'Comment added successfully!');
+    }
+
+    public function destroy(Comment $comment)
+    {
+        $user = auth()->user();
+
+        if ($user->role === 'admin') {
+            $comment->delete();
+
+            return back()->with('success', 'Comment deleted successfully.');
+        }
+
+        if (
+            $user->role === 'author' &&
+            $comment->post->user_id === $user->id
+        ) {
+            $comment->delete();
+
+            return back()->with('success', 'Comment deleted successfully.');
+        }
+
+        abort(403, 'You are not allowed to delete this comment.');
     }
 }

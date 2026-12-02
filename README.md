@@ -79,7 +79,7 @@ Open: http://127.0.0.1:8000
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | admin@example.com |  |
+| Admin | songchou@gmail.com | p12345678 |
 | Author | author@example.com | Your password |
 | Reader | reader@example.com | Your password |
 
